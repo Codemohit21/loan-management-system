@@ -42,15 +42,19 @@ Run `npm run seed` in the backend before testing.
    - Use the slider to pick Loan Amount and Tenure.
    - Wait for staff approval.
 
-2. **Sanction (email: sanction@bank.com, pass: password123)**
+2. **Sales (email: sales@bank.com, pass: password123)**
    - Login to Staff Dashboard.
-   - Hit "Sanction" on newly APPLIED loans.
+   - Spot the newly APPLIED loans and hit "Verify".
 
-3. **Disbursement (email: disbursement@bank.com, pass: password123)**
+3. **Sanction (email: sanction@bank.com, pass: password123)**
+   - Login to Staff Dashboard.
+   - Hit "Sanction" on verified APPLIED loans.
+
+4. **Disbursement (email: disbursement@bank.com, pass: password123)**
    - Login to Staff Dashboard.
    - Spot the "SANCTIONED" loan and hit "Disburse".
 
-4. **Collections (email: collection@bank.com, pass: password123)**
+5. **Collections (email: collection@bank.com, pass: password123)**
    - Ensure the loan is safely DISBURSED.
    - Click "Collect Repayment" to pull up the module.
    - Enter incremental partial UTR payments.
