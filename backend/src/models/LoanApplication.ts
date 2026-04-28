@@ -23,9 +23,10 @@ export interface ILoanApplication extends Document {
   totalPayable: number;
   status: LoanStatus;
   statusHistory: IStatusHistory[];
+  salesVerified: boolean;
+  verifiedBy?: mongoose.Types.ObjectId;
+  verifiedAt?: Date;
   appliedAt: Date;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
 const statusHistorySchema = new Schema<IStatusHistory>({
@@ -48,6 +49,9 @@ const loanApplicationSchema = new Schema<ILoanApplication>(
       default: LoanStatus.APPLIED,
     },
     statusHistory: [statusHistorySchema],
+    salesVerified: { type: Boolean, default: false },
+    verifiedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    verifiedAt: { type: Date },
     appliedAt: { type: Date, default: Date.now },
   },
   { timestamps: true }

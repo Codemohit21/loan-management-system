@@ -52,6 +52,16 @@ export default function StaffDashboard() {
     }
   };
 
+  const handleVerify = async (loanId: string) => {
+    try {
+      await fetchApi(`/staff/loans/${loanId}/verify`, { method: 'PATCH' });
+      await loadLoans();
+      alert('Loan verified successfully!');
+    } catch (err: any) {
+      alert(err.message || 'Error verifying loan');
+    }
+  };
+
   const openRepaymentModal = async (loanId: string) => {
     setSelectedLoanId(loanId);
     setRepaymentMsg({ text: '', type: '' });
@@ -109,7 +119,15 @@ export default function StaffDashboard() {
             ) : loans.map(loan => (
               <tr key={loan._id}>
                 <td className="px-6 py-4">
-                  <div className="text-sm font-medium text-gray-900">{loan.borrowerId?.fullName || "Missing profile"}</div>
+                  <div className="text-sm font-medium text-gray-900 flex items-center">
+                    {loan.borrowerId?.fullName || "Missing profile"}
+                    {loan.salesVerified && (
+                      <span className="ml-2 inline-flex items-center text-xs text-green-600 bg-green-50 px-1.5 py-0.5 rounded-full border border-green-200">
+                        <svg className="w-3 h-3 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                        Verified
+                      </span>
+                    )}
+                  </div>
                   <div className="text-sm text-gray-500">Salary: ₹{loan.borrowerId?.monthlySalary} | PAN: {loan.borrowerId?.panNumber}</div>
                   <div className="mt-1">
                     <a href={process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace('/api', '') + loan.borrowerId?.salarySlipUrl : `http://localhost:5000${loan.borrowerId?.salarySlipUrl}`} target="_blank" rel="noreferrer" className="text-blue-600 text-xs hover:underline">View Salary Slip</a>
@@ -132,9 +150,14 @@ export default function StaffDashboard() {
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex flex-col sm:flex-row gap-2">
-                  {loan.status === 'APPLIED' && (user?.role === 'ADMIN' || user?.role === 'SANCTION') && (
+                  {loan.status === 'APPLIED' && (
                     <>
-                      <button onClick={() => handleStatusChange(loan._id, 'SANCTIONED')} className="text-sm bg-green-50 text-green-700 border border-green-200 px-4 py-1.5 rounded-full transition-all duration-200 hover:bg-green-100 hover:shadow-md hover:-translate-y-0.5 active:scale-95 font-medium">Sanction</button>
+                      {(user?.role === 'ADMIN' || user?.role === 'SALES') && !loan.salesVerified && (
+                        <button onClick={() => handleVerify(loan._id)} className="text-sm bg-blue-50 text-blue-700 border border-blue-200 px-4 py-1.5 rounded-full transition-all duration-200 hover:bg-blue-100 hover:shadow-md hover:-translate-y-0.5 active:scale-95 font-medium">Verify</button>
+                      )}
+                      {(user?.role === 'ADMIN' || user?.role === 'SANCTION') && loan.salesVerified && (
+                        <button onClick={() => handleStatusChange(loan._id, 'SANCTIONED')} className="text-sm bg-green-50 text-green-700 border border-green-200 px-4 py-1.5 rounded-full transition-all duration-200 hover:bg-green-100 hover:shadow-md hover:-translate-y-0.5 active:scale-95 font-medium">Sanction</button>
+                      )}
                       <button onClick={() => handleStatusChange(loan._id, 'REJECTED')} className="text-sm bg-red-50 text-red-600 border border-red-200 px-4 py-1.5 rounded-full transition-all duration-200 hover:bg-red-100 hover:shadow-md hover:-translate-y-0.5 active:scale-95 font-medium">Reject</button>
                     </>
                   )}

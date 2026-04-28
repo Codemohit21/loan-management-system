@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getLoans, updateLoanStatus } from '../controllers/staff';
+import { getLoans, updateLoanStatus, verifyLoan } from '../controllers/staff';
 import { validate } from '../middlewares/validate';
 import { verifyToken } from '../middlewares/auth';
 import { authorizeRoles } from '../middlewares/role';
@@ -15,6 +15,7 @@ router.use(verifyToken);
 router.use(authorizeRoles(Role.ADMIN, Role.SALES, Role.SANCTION, Role.DISBURSEMENT, Role.COLLECTION));
 
 router.get('/loans', getLoans);
+router.patch('/loans/:id/verify', authorizeRoles(Role.ADMIN, Role.SALES), verifyLoan);
 router.patch('/loans/:id/status', validate(updateStatusSchema), updateLoanStatus);
 
 // Repayment endpoints - Restricted to COLLECTION and ADMIN

@@ -18,7 +18,14 @@ export const transitionLoanStatus = async (
   let validJump = false;
   
   if (currentStatus === LoanStatus.APPLIED) {
-    if (newStatus === LoanStatus.SANCTIONED || newStatus === LoanStatus.REJECTED) validJump = true;
+    if (newStatus === LoanStatus.SANCTIONED) {
+      if (!loan.salesVerified) {
+        throw new Error('Loan must be verified by Sales before it can be sanctioned.');
+      }
+      validJump = true;
+    } else if (newStatus === LoanStatus.REJECTED) {
+      validJump = true;
+    }
   } else if (currentStatus === LoanStatus.SANCTIONED) {
     if (newStatus === LoanStatus.DISBURSED || newStatus === LoanStatus.REJECTED) validJump = true;
   } else if (currentStatus === LoanStatus.DISBURSED) {
