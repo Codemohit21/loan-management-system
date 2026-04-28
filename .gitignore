@@ -1,0 +1,25 @@
+# Global
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# AI Rules & Context
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.windsurfrules
+
+# Backend
+backend/dist/
+backend/uploads/
+backend/.env
+
+# Frontend
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
