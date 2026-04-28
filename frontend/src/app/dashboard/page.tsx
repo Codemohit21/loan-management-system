@@ -96,7 +96,7 @@ export default function BorrowerDashboard() {
 
     const token = localStorage.getItem('token');
     try {
-      const res = await fetch(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api' + '/borrower/upload-salary-slip', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'}/borrower/upload-salary-slip`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
